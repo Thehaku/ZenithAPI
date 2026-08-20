@@ -1,0 +1,11 @@
+﻿[package]
+name = "example-openapi-zenith-middleware"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+zenith.workspace = true
+zenith-openapi.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+tracing-subscriber.workspace = true

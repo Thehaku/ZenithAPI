@@ -1,0 +1,12 @@
+﻿[package]
+name = "zenith-todos"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+zenith.workspace = true
+zenith-openapi.workspace = true
+sqlx = { version = "0.8.3", features = ["runtime-tokio-rustls", "sqlite"] }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+tokio-stream.workspace = true

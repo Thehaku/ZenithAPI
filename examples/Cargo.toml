@@ -1,0 +1,28 @@
+﻿[workspace]
+resolver = "2"
+members = ["zenith/*", "openapi/*", "grpc/*", "mcpserver/*"]
+exclude = ["zenith/worker-hello-world"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+zenith = { path = "../zenith" }
+zenith-grpc = { path = "../zenith-grpc" }
+zenith-openapi = { path = "../zenith-openapi", features = ["swagger-ui"] }
+zenith-lambda = { path = "../zenith-lambda" }
+zenith-grpc-build = { path = "../zenith-grpc-build" }
+zenith-mcpserver = { path = "../zenith-mcpserver" }
+zenith-worker = { path = "../zenith-worker" }
+
+tokio = "1.17.0"
+tracing-subscriber = { version = "0.3.9", features = ["env-filter"] }
+serde_json = "1.0.68"
+serde = { version = "1.0.140", features = ["derive"] }
+mime = "0.3.16"
+open = "5.0.1"
+futures-util = "0.3.21"
+tokio-stream = "0.1.8"
+prost = "0.14"

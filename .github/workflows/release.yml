@@ -1,0 +1,74 @@
+﻿name: Release
+on:
+  push:
+    branches:
+      - release
+    paths:
+      - "**/Cargo.toml"
+      - ".github/workflows/release.yml"
+
+jobs:
+  publish:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        package:
+          - name: zenith-derive
+            registryName: zenith-derive
+            path: zenith-derive
+          - name: zenith
+            registryName: zenith
+            path: zenith
+          - name: zenith-lambda
+            registryName: zenith-lambda
+            path: zenith-lambda
+          - name: zenith-openapi-derive
+            registryName: zenith-openapi-derive
+            path: zenith-openapi-derive
+          - name: zenith-openapi
+            registryName: zenith-openapi
+            path: zenith-openapi
+          - name: zenith-grpc-build
+            registryName: zenith-grpc-build
+            path: zenith-grpc-build
+          - name: zenith-grpc
+            registryName: zenith-grpc
+            path: zenith-grpc
+          - name: zenith-mcpserver-macros
+            registryName: zenith-mcpserver-macros
+            path: zenith-mcpserver-macros
+          - name: zenith-mcpserver
+            registryName: zenith-mcpserver
+            path: zenith-mcpserver
+    steps:
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Install Protoc
+        if: matrix.package.name == 'zenith-grpc' || matrix.package.name == 'zenith-openapi'
+        uses: arduino/setup-protoc@v1
+      - name: Get Version
+        working-directory: ${{ matrix.package.path }}
+        run: echo PACKAGE_VERSION=$(sed -nE 's/^\s*version = "(.*?)"/\1/p' Cargo.toml) >> $GITHUB_ENV
+      - name: Check Published Version
+        run: echo PUBLISHED_VERSION=$(cargo search ${{ matrix.package.registryName }} --limit 1 | sed -nE 's/^[^"]*"//; s/".*//1p' -) >> $GITHUB_ENV
+      - name: Cargo Login
+        if: env.PACKAGE_VERSION != env.PUBLISHED_VERSION
+        run: cargo login ${{ secrets.CRATES_TOKEN }}
+      - name: Cargo Package
+        if: env.PACKAGE_VERSION != env.PUBLISHED_VERSION
+        working-directory: ${{ matrix.package.path }}
+        run: |
+          cargo package
+          echo "We will publish:" $PACKAGE_VERSION
+          echo "This is current latest:" $PUBLISHED_VERSION
+      - name: Publish ${{ matrix.package.name }}
+        if: env.PACKAGE_VERSION != env.PUBLISHED_VERSION
+        working-directory: ${{ matrix.package.path }}
+        run: |
+          echo "# Cargo Publish"
+          cargo publish --no-verify

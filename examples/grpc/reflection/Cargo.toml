@@ -1,0 +1,15 @@
+﻿[package]
+name = "example-grpc-reflection"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+zenith.workspace = true
+zenith-grpc.workspace = true
+prost.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+tracing-subscriber.workspace = true
+
+[build-dependencies]
+zenith-grpc-build.workspace = true

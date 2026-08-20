@@ -1,0 +1,106 @@
+﻿name: CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - name: zenith-derive
+            path: zenith-derive
+          - name: zenith
+            path: zenith
+          - name: zenith-openapi-derive
+            path: zenith-openapi-derive
+          - name: zenith-openapi
+            path: zenith-openapi
+          - name: zenith-lambda
+            path: zenith-lambda
+          - name: zenith-grpc-build
+            path: zenith-grpc-build
+          - name: zenith-grpc
+            path: zenith-grpc
+          - name: zenith-mcpserver-macros
+            path: zenith-mcpserver-macros
+          - name: zenith-mcpserver
+            path: zenith-mcpserver
+    services:
+      redis:
+        image: redis:5.0.7
+        ports:
+          - 6379:6379
+        options: --entrypoint redis-server
+      mysql:
+        image: mysql:8.0
+        ports:
+          - 3306:3306
+        options: -e MYSQL_ROOT_PASSWORD=123456 -e MYSQL_DATABASE=test_zenith_sessions
+      postgres:
+        image: postgres:14
+        ports:
+          - 5432:5432
+        options: -e POSTGRES_PASSWORD=123456 -e POSTGRES_DB=test_zenith_sessions
+    steps:
+      - uses: actions/checkout@v5
+
+      # Use nightly Rust to check the format
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: nightly
+          components: rustfmt, clippy
+          override: true
+      - name: Check Format
+        run: cargo fmt --all -- --check
+      # Switch to stable Rust
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+          override: true
+      - name: Cache Rust
+        uses: Swatinem/rust-cache@v2
+      - name: Install Protoc
+        if: matrix.package.name == 'zenith-grpc' || matrix.package.name == 'zenith-openapi'
+        uses: arduino/setup-protoc@v1
+
+      # Do tests
+      - name: Check With Clippy
+        run: cargo clippy --all-features
+        working-directory: ${{ matrix.package.path }}
+
+      - name: Run Tests
+        run: cargo test --all-features
+        working-directory: ${{ matrix.package.path }}
+
+  check-examples:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Protoc
+        uses: arduino/setup-protoc@v1
+
+      # Use nightly Rust to check the format
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: nightly
+          components: rustfmt, clippy
+      - name: Check Format
+        run: cargo fmt --all -- --check
+        working-directory: examples
+      # Switch to stable Rust
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - name: Cache Rust
+        uses: Swatinem/rust-cache@v2
+      - name: Check With Clippy
+        run: cargo clippy
+        working-directory: examples

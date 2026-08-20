@@ -1,0 +1,11 @@
+﻿[package]
+name = "example-lambda-hello-world"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+zenith = { path  = "../../../zenith", default-features = false }
+zenith-lambda.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+tracing-subscriber.workspace = true

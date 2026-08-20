@@ -1,0 +1,64 @@
+﻿[workspace]
+resolver = "2"
+members = [
+    "zenith-derive",
+    "zenith",
+    "zenith-openapi-derive",
+    "zenith-openapi",
+    "zenith-lambda",
+    "zenith-grpc-build",
+    "zenith-grpc",
+    "zenith-mcpserver",
+    "zenith-mcpserver-macros",
+    "zenith-worker",
+]
+
+[workspace.package]
+authors = ["Pouria Hamzehzadeh <pouria.hamzehzadeh@gmail.com>"]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+documentation = "https://docs.rs/zenith/"
+homepage = "https://github.com/zenith-web/zenith"
+repository = "https://github.com/zenith-web/zenith"
+rust-version = "1.85"
+
+[workspace.dependencies]
+zenith = { path = "zenith", version = "3.1.12", default-features = false }
+zenith-derive = { path = "zenith-derive", version = "3.1.12" }
+zenith-openapi-derive = { path = "zenith-openapi-derive", version = "5.1.15" }
+zenith-grpc-build = { path = "zenith-grpc-build", version = "0.5.9" }
+zenith-mcpserver-macros = { path = "zenith-mcpserver-macros", version = "0.3.1" }
+
+proc-macro-crate = "3.0.0"
+proc-macro2 = "1.0.29"
+quote = "1.0.9"
+syn = { version = "2.0" }
+tokio = "1.39.1"
+serde_json = "1.0.68"
+sonic-rs = "0.5.1"
+serde = { version = "1.0.130", features = ["derive"] }
+thiserror = "2.0"
+regex = "1.5.5"
+mime = "0.3.16"
+tracing = "0.1.36"
+chrono = { version = "0.4.31", default-features = false }
+bytes = "1.1.0"
+futures-util = "0.3.17"
+tokio-stream = "0.1.8"
+serde_yaml = "0.9"
+quick-xml = { version = "0.36.1", features = ["serialize"] }
+base64 = "0.22.0"
+serde_urlencoded = "0.7.1"
+indexmap = "2.0.0"
+reqwest = { version = "0.12.2", default-features = false }
+darling = "0.20.10"
+http = "1.0.0"
+async-stream = "0.3.6"
+tokio-util = "0.7.14"
+rand = "0.9.0"
+time = "0.3.39"
+schemars = "1.0"
+
+# rustls, update together
+rustls = "0.23"
+tokio-rustls = "0.26"

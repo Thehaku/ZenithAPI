@@ -1,0 +1,11 @@
+﻿[all]
+workspace = true
+avoid_cfg_tarpaulin = true
+all-features = true
+exclude = []
+exclude-files = [
+  "examples/**/*",
+  "zenith-derive/**/*",
+  "zenith-openapi-derive/**/*",
+  "zenith-grpc-build/**/*",
+]
