@@ -1,4 +1,4 @@
-﻿[package]
+[package]
 name = "zenith-grpc-build"
 version = "0.5.9"
 authors.workspace = true
@@ -13,7 +13,7 @@ keywords = ["http", "async", "grpc"]
 categories = ["network-programming", "asynchronous"]
 
 [dependencies]
-prettyplease = "0.2.9"
+prettyplease = "0.3.0"
 prost-build = "0.14"
 quote.workspace = true
 proc-macro2.workspace = true
